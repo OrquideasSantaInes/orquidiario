@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orquidario</title>
+  <meta name="theme-color" content="#2f5d3a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono-192.png">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="config.js"></script>
+  <script src="fichas.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <a href="#/inventario" class="marca" id="titulo-vivero">Orquidario</a>
+    <div class="usuario" id="usuario" hidden>
+      <span id="usuario-correo"></span>
+      <button class="boton-texto" id="boton-salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <!-- Inicio de sesión -->
+  <main id="vista-login" class="vista" hidden>
+    <form id="form-login" class="tarjeta login">
+      <h1>Ingresar</h1>
+      <label>Correo
+        <input type="email" name="correo" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input type="password" name="clave" autocomplete="current-password" required>
+      </label>
+      <button class="boton" type="submit">Entrar</button>
+      <p class="error" id="login-error" hidden></p>
+    </form>
+  </main>
+
+  <!-- App -->
+  <main id="vista-app" class="vista" hidden>
+    <section id="contenido"></section>
+  </main>
+
+  <nav class="menu" id="menu" hidden>
+    <a href="#/inventario" data-ruta="inventario"><span>🌿</span>Inventario</a>
+    <a href="#/nuevo" data-ruta="nuevo"><span>＋</span>Registrar</a>
+    <a href="#/escanear" data-ruta="escanear"><span>▣</span>Escanear</a>
+    <a href="#/exportar" data-ruta="exportar"><span>⇩</span>Exportar</a>
+  </nav>
+
+  <!-- Ventana para registrar movimientos -->
+  <dialog id="dialogo-mov">
+    <form id="form-mov" method="dialog" class="form">
+      <h2 id="mov-titulo">Registrar movimiento</h2>
+      <label>Tipo
+        <select name="tipo" id="mov-tipo">
+          <option value="venta">Venta</option>
+          <option value="muerte">Muerte o pérdida</option>
+          <option value="regalo">Regalo o intercambio</option>
+          <option value="ingreso">Ingreso de más plantas a este lote</option>
+          <option value="floracion">Floración</option>
+          <option value="nota">Nota o seguimiento</option>
+          <option value="ajuste">Ajuste de conteo (corrige errores)</option>
+        </select>
+      </label>
+      <label id="mov-cantidad-campo">Cantidad
+        <input type="number" name="cantidad" id="mov-cantidad" min="1" step="1" value="1">
+        <small id="mov-ayuda"></small>
+      </label>
+      <label>Fecha
+        <input type="date" name="fecha" id="mov-fecha" required>
+      </label>
+      <label id="mov-valor-campo">Precio por planta
+        <input type="number" name="valor_unitario" min="0" step="any">
+      </label>
+      <label id="mov-cliente-campo">Cliente o destino
+        <input type="text" name="cliente">
+      </label>
+      <label>Notas
+        <textarea name="notas" rows="2"></textarea>
+      </label>
+      <p class="error" id="mov-error" hidden></p>
+      <div class="acciones">
+        <button class="boton secundario" type="button" id="mov-cancelar">Cancelar</button>
+        <button class="boton" type="submit" id="mov-guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" hidden></div>
+</body>
+</html>
